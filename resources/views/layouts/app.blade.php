@@ -168,6 +168,22 @@
             border-radius: 14px;
             padding: 10px 12px;
         }
+        @media (max-width: 768px) {
+        form {
+            flex-wrap: wrap !important;
+            gap: 8px !important;
+        }
+        table {
+            display: block !important;
+            width: 100% !important;
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch;
+        }
+        .card, [class*="card"], [class*="container"], main {
+            max-width: 100% !important;
+            overflow-x: hidden !important;
+        }
+    }
     </style>
 </head>
 <body>

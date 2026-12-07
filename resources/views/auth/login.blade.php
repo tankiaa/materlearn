@@ -56,8 +56,7 @@
                     @csrf
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Username</label>
-                        <input type="text" name="username" value="{{ old('username', 'taniasaskia') }}"
-                               class="form-control rounded-3 @error('username') is-invalid @enderror" required autofocus>
+                        <input type="text" name="username" value="{{ old('username') }}" placeholder="Masukkan username" autocomplete="off" class="form-control rounded-3 @error('username') is-invalid @enderror" required autofocus>
                         @error('username')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -65,8 +64,7 @@
 
                     <div class="mb-3">
                         <label class="form-label small fw-semibold">Password</label>
-                        <input type="password" name="password" value="password123"
-                               class="form-control rounded-3" required>
+                        <input type="password" name="password" placeholder="Masukkan password" autocomplete="new-password" class="form-control rounded-3" required>
                     </div>
 
                     <div class="form-check mb-3">
