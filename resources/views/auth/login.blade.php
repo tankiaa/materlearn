@@ -52,19 +52,19 @@
                     <div class="alert alert-success py-2 small rounded-3">{{ session('success') }}</div>
                 @endif
 
-                <form action="{{ route('login.post') }}" method="POST">
+                <form action="{{ route('login.process') }}" method="POST">
                     @csrf
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Email Guru</label>
-                        <input type="email" name="email" value="{{ old('email', 'tania@materlearn.test') }}"
-                               class="form-control rounded-3 @error('email') is-invalid @enderror" required autofocus>
-                        @error('email')
+                        <label class="form-label small fw-semibold">Username</label>
+                        <input type="text" name="username" value="{{ old('username', 'taniasaskia') }}"
+                               class="form-control rounded-3 @error('username') is-invalid @enderror" required autofocus>
+                        @error('username')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
 
                     <div class="mb-3">
-                        <label class="form-label small fw-semibold">Kata Sandi</label>
+                        <label class="form-label small fw-semibold">Password</label>
                         <input type="password" name="password" value="password123"
                                class="form-control rounded-3" required>
                     </div>
@@ -74,8 +74,12 @@
                         <label class="form-check-label small" for="remember">Ingat sesi saya</label>
                     </div>
 
-                    <button type="submit" class="btn btn-pink w-100 py-2 fw-semibold">Masuk ke Materlearn</button>
+                    <button type="submit" class="btn btn-pink w-100 py-2 fw-semibold">Login</button>
                 </form>
+
+                <div class="text-center mt-3 small">
+                    Belum memiliki akun? <a href="{{ route('register') }}" class="text-decoration-none fw-semibold" style="color: #d81b60;">Daftar di sini</a>
+                </div>
             </div>
         </div>
     </div>
